@@ -1,0 +1,39 @@
+Setup (do these first, before any code)
+
+Register for a Copernicus CDS account → get personal access token → set up ~/.cdsapirc pointing to https://cds.climate.copernicus.eu/api
+No registration needed for Elexon Insights Solution API — just start hitting the endpoints
+Decide array size — I'd suggest 10× Vestas V90-2.0MW (20MW project) as your "small wind farm"
+
+1. Wind resource data
+4. Pull multi-year hourly ERA5 wind speed data (u/v components at 10m and 100m) for 55.6728°N, 4.2856°W via cdsapi
+5. Compute wind speed magnitude, apply wind shear extrapolation (power-law or log-law) from ERA5 heights to your 80m hub height
+
+2. Power curve modelling
+6. Build a lookup/interpolation function from the Vestas V90-2.0MW power curve (4 m/s cut-in, 13.5 m/s rated, 25 m/s cut-out)
+7. Apply it to your hub-height wind speed series → hourly power output per turbine → scale by array size
+
+3. Forecasting (core ML piece)
+8. Pull historical Elexon wholesale/day-ahead price data via the Insights Solution API
+9. Train/test split, build a SARIMA or Prophet price forecast
+10. Evaluate with MAE/RMSE, keep it as a clearly separate, well-evaluated module
+
+4. Revenue modelling
+11. Combine forecast power output × forecast (or historical) price → annual revenue
+12. Build both a wholesale-price scenario and a fixed-PPA scenario
+
+5. Cost modelling
+13. Source CAPEX/OPEX-per-MW from IRENA and UK DESNZ reports for your capacity class
+14. Add ~95% availability, 0.5–1%/year degradation, maintenance cost escalation
+
+6. Financial analysis
+15. Build the multi-year (20–25 year) cash flow model
+16. Calculate NPV/IRR
+17. Sensitivity analysis on discount rate, price forecast, wind variability
+
+7. Uncertainty quantification
+18. Monte Carlo over wind resource, price, and cost assumptions → NPV as a distribution, not a point estimate
+
+Wrap-up
+19. Streamlit dashboard (adjustable discount rate, turbine, site)
+20. Write-up: methodology, assumptions, results, limitations
+21. Clean GitHub repo

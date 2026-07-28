@@ -1,0 +1,24 @@
+u = U component of wind
+    - This is the EASTWARD component of the wind. It is the horizontal speed of air moving towards the EAST (in meters per second)
+    - a negative sign means it is goinf WESTARD RATHER
+    - m s-1
+    VAR NAME: u_component_of_wind
+
+v = V component of wind
+    - This parameter is the northward component of the wind. 
+    - It is the horizontal speed of air moving towards the north, in metres per second. 
+    - A negative sign thus indicates air movement towards the south.
+
+    VAR NAME: v_component_of_wind
+
+
+100u = 100m U component of the wind
+    - Eastward wind measured 100m off the surface of the ground
+
+    VAR NAME: 100m_u_component_of_wind
+
+100v = 100m V component of wind
+    - Northward wind measured 100m off the surface of the ground
+
+    VAR NAME: 100m_v_component_of_wind
+
